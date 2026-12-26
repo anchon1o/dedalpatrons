@@ -1,5 +1,5 @@
 /* Dedal sen conexión: a páxina, primeiro da rede; o resto, do gardado */
-const C = 'dedal-1', BASE = ['./', 'icon.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
+const C = 'dedal-2', BASE = ['./', 'icon.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(BASE))) });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('dedal-') && x != C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => { const r = e.request; if (r.method != 'GET') return; const u = new URL(r.url), font = /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname); if (u.origin != location.origin && !font) return;

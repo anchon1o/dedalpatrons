@@ -1,0 +1,4 @@
+import fs from 'fs';const src=fs.readFileSync('engine.js','utf8').replace('/*@@GARMENT@@*/',()=>fs.readFileSync('garment.js','utf8')).replace('/*@@ACC@@*/',()=>fs.readFileSync('acc.js','utf8')).replace('/*@@ACC2@@*/',()=>fs.readFileSync('acc2.js','utf8')).replace('/*@@ACC3@@*/',()=>fs.readFileSync('acc3.js','utf8'));const E=new Function(src+';return E')();
+const o={};for(const t in E.TPL){const d=E.defaults(t);o[t]={h:+!!E.TPL[t].hf,r:+(E.TPL[t].g!='casa'),z:d.size,p:d.p}}
+const OLD=new Function(fs.readFileSync('def1.js','utf8')+';return DEF1')();for(const t in OLD){for(const k in o[t].p)if(!(k in OLD[t].p))OLD[t].p[k]=o[t].p[k]}for(const t in o)if(!OLD[t])OLD[t]=o[t];/* o xa publicado nunca cambia: só se engade */
+fs.writeFileSync('def1.js','/* Valores de partida conxelados da versión 1 dos códigos. Non cambiar nunca: os códigos vellos dependen disto. */\nconst DEF1 = '+JSON.stringify(OLD)+';\n');
